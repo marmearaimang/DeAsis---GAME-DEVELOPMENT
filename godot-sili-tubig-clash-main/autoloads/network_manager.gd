@@ -541,10 +541,19 @@ func _on_server_disconnected() -> void:
 # --- RPCs ---
 
 @rpc("any_peer", "reliable")
-func _rpc_register_player(id: int, player_name: String) -> void:
+func _rpc_register_player(_claimed_id: int, player_name: String) -> void:
 	if not is_host():
 		return
-	players[id] = player_name
+	# Week 13: never trust the id a client CLAIMS to be. The old code wrote
+	# players[id] straight from the argument, so a modified client could pass
+	# another player's id (even 1, the host) and overwrite their name. ENet
+	# tells us who really sent this packet; that is the only id we accept.
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id <= 1 or not multiplayer.get_peers().has(sender_id):
+		return
+	# Checked again here, not just on the client's title screen: a modified
+	# client skips its own checks, the host's copy is the one everyone sees.
+	players[sender_id] = PlayerProfile.sanitize_name(player_name, "Player%d" % (sender_id % 1000))
 	_rpc_update_player_list.rpc(players)
 
 

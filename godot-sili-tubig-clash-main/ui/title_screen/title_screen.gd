@@ -93,6 +93,7 @@ func _ready() -> void:
 	# Whatever they called themselves last time, already filled in - see
 	# _resolved_name() for where it gets written.
 	name_edit.text = GameSettings.player_name
+	name_edit.max_length = PlayerProfile.NAME_MAX
 
 	# Whichever difficulty they last played against, already selected - see
 	# _on_difficulty_pressed() for where it gets saved.
@@ -426,8 +427,18 @@ func _resolved_name() -> String:
 	var typed := name_edit.text.strip_edges()
 	if typed.is_empty():
 		return "Player%d" % (randi() % 1000)
-	GameSettings.set_player_name(typed)
-	return typed
+	# Week 13: one rule for what a name may be, owned by PlayerProfile. An
+	# invalid name is cleaned rather than blocking the button, and the player
+	# is told what changed so the result is never a surprise.
+	var check := PlayerProfile.validate_name(typed)
+	var final_name: String = check["name"] if check["ok"] else PlayerProfile.sanitize_name(typed)
+	if not check["ok"]:
+		name_edit.text = final_name
+		ModalDialog.show_message("Name changed",
+			"%s\nYou will play as \"%s\"." % [check["error"], final_name],
+			ModalDialog.ERROR_COLOR)
+	GameSettings.set_player_name(final_name)
+	return final_name
 
 
 ## Helper to close all panels at once

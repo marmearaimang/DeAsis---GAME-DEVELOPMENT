@@ -36,6 +36,7 @@ func _ready() -> void:
 	# Built by the overlay's own helper so this screen and the in-match panel
 	# show the identical rows.
 	MobileControls.add_settings_rows($Panel/VBox, $Panel/VBox/MasterRow/MasterLabel)
+	_add_profile_reset_row()
 
 	# So the Ambience slider has audible waves to act on while you're setting it.
 	AudioManager.start_ambience_preview()
@@ -70,3 +71,30 @@ func _unhandled_input(event: InputEvent) -> void:
 		credits_panel.close()
 		about_button.grab_focus()
 		get_viewport().set_input_as_handled()
+
+
+## Week 13: the player can see and erase what the game keeps about them.
+## Built in code so settings.tscn does not need editing.
+func _add_profile_reset_row() -> void:
+	var row := HBoxContainer.new()
+	row.name = "ProfileRow"
+	var info := Label.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var reset_button := Button.new()
+	reset_button.text = "Reset solo record"
+	row.add_child(info)
+	row.add_child(reset_button)
+	$Panel/VBox.add_child(row)
+
+	var refresh := func() -> void:
+		var s: Dictionary = PlayerProfile.stats
+		info.text = "Solo vs bots: %d played, %d Sili wins, %d escapes" % [
+			s["solo_matches"], s["sili_wins"], s["tubig_survived"]]
+	refresh.call()
+	PlayerProfile.changed.connect(refresh)
+	tree_exiting.connect(func() -> void: PlayerProfile.changed.disconnect(refresh))
+
+	reset_button.pressed.connect(func() -> void:
+		ModalDialog.show_confirm("Reset solo record?",
+			"This deletes your saved results against bots on this device. It cannot be undone.",
+			"Reset", "Cancel", PlayerProfile.reset))

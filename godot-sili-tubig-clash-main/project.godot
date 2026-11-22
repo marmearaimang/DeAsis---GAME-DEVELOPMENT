@@ -31,6 +31,7 @@ SightingTracker="*res://autoloads/sighting_tracker.gd"
 AudioManager="*res://autoloads/audio_manager.gd"
 SeriesManager="*res://autoloads/series_manager.gd"
 Leaderboard="*res://autoloads/leaderboard.gd"
+PlayerProfile="*res://autoloads/player_profile.gd"
 
 [display]
 
