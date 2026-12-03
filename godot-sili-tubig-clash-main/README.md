@@ -31,14 +31,14 @@ Dev Challenge** (RSTW 2026, DOST Region 2).
 | Platform | Android (APK), Windows |
 | Engine | Godot 4.7.2 (GL Compatibility), GDScript |
 | Repository | https://github.com/marmearaimang/DeAsis---GAME-DEVELOPMENT |
-| Release | tag `v1.0.0-rc1` (the tag points at the exact commit) |
+| Release | final tag `v1.0.0` (release candidate was `v1.0.0-rc1`) |
 
 My additions on top of the team game: Solo Mode with 4 computer-controlled
 bots and Easy / Medium / Hard difficulty; a local player profile (solo record,
 name validation, reset in Settings); host-side name/ID checks; accessibility
 fixes on the Offline panel; faster bot navigation-grid build.
 
-**Install (Android):** copy `DeAsis_Romar_PT7.apk` to the phone or emulator,
+**Install (Android):** copy `DeAsis_Romar_PA2.apk` to the phone or emulator,
 open it, allow "Install unknown apps", then open Sili-Tubig Clash.
 **Play solo:** Play -> type a name -> choose Easy / Medium / Hard -> Play vs Bots.
 Controls are listed under [Controls](#controls).
