@@ -44,7 +44,10 @@ open it, allow "Install unknown apps", then open Sili-Tubig Clash.
 Controls are listed under [Controls](#controls).
 
 **Known limitations (Solo Mode):** tested on Windows only - the APK exports
-and is versioned, but it has not been run on an Android emulator or phone yet; three voice callouts ("Taya!", "Ang
+and is versioned, but it has not been run on an Android emulator or phone yet;
+three voice callouts ("Taya!", "Ang anghang!!", "Save!") have no audio files
+yet and stay silent; some menu buttons are still below the 48 dp touch-target
+guideline; bots follow fixed rules and do not learn.
 
 ## Who it's for
 
