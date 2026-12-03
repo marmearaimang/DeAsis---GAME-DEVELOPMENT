@@ -120,14 +120,22 @@ func _build() -> void:
 	var space := map_root.get_world_2d().direct_space_state
 
 	_walkable_cells.clear()
+	# Week 16 (SA6): measure how long building the walk grid takes at match
+	# start. Debug builds only, so the release APK prints nothing.
+	var t0 := Time.get_ticks_usec()
+	var queries := 0
 	for y in size.y:
 		for x in size.x:
 			var cell := Vector2i(x, y)
 			query.transform = Transform2D(0.0, _to_world(cell) + PROBE_OFFSET)
+			queries += 1
 			if space.intersect_shape(query, 1).is_empty():
 				_walkable_cells.append(cell)
 			else:
 				_grid.set_point_solid(cell, true)
+	if OS.is_debug_build():
+		print("[PERF] BotNav build: %d cells, %d walkable, %d physics queries, %.1f ms" % [
+			size.x * size.y, _walkable_cells.size(), queries, (Time.get_ticks_usec() - t0) / 1000.0])
 
 
 ## Union of every painted TileMapLayer under the map, in world space.
