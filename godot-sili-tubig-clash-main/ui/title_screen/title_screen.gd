@@ -99,6 +99,8 @@ func _ready() -> void:
 	# _on_difficulty_pressed() for where it gets saved.
 	var starting_button: Button = difficulty_buttons.get(GameSettings.bot_difficulty, difficulty_buttons["medium"])
 	starting_button.button_pressed = true
+	_add_difficulty_info()
+	_show_difficulty(GameSettings.bot_difficulty if difficulty_buttons.has(GameSettings.bot_difficulty) else "medium")
 
 	play_button.pressed.connect(_on_play_pressed)
 	play_back_button.pressed.connect(_on_play_back_pressed)
@@ -164,6 +166,43 @@ func _on_bots_pressed() -> void:
 ## needs to persist the pick - toggling the pressed state is handled for us.
 func _on_difficulty_pressed(difficulty: String) -> void:
 	GameSettings.set_bot_difficulty(difficulty)
+	_show_difficulty(difficulty)
+
+
+# --- Week 14 (PT6) accessibility: difficulty selection --------------------
+# Before: the chosen difficulty differed from the others only by a slightly
+# darker button and text colour (1.55:1 text, 1.21:1 background), and nothing
+# said what Easy / Medium / Hard actually change. Now the chosen button gets a
+# marker that does not rely on colour, and a line underneath explains it.
+
+const DIFFICULTY_LABELS := {"easy": "Easy", "medium": "Medium", "hard": "Hard"}
+const DIFFICULTY_INFO := {
+	"easy": "Easy: bots see less and react slower.",
+	"medium": "Medium: balanced bots.",
+	"hard": "Hard: bots see further, react fast and cut you off.",
+}
+const SELECTED_MARK := "\u25B6 "  # BoldPixels has this triangle; no checkmark glyph
+
+var _difficulty_info: Label
+
+
+func _add_difficulty_info() -> void:
+	var row: Control = difficulty_buttons["easy"].get_parent()
+	_difficulty_info = Label.new()
+	_difficulty_info.name = "DifficultyInfo"
+	_difficulty_info.add_theme_font_size_override("font_size", 16)
+	_difficulty_info.add_theme_color_override("font_color", Color(0.62, 0.6, 0.58, 1))
+	_difficulty_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_sibling(_difficulty_info)
+
+
+func _show_difficulty(selected: String) -> void:
+	for key in difficulty_buttons:
+		var label: String = DIFFICULTY_LABELS[key]
+		difficulty_buttons[key].text = (SELECTED_MARK + label) if key == selected else label
+	if _difficulty_info:
+		_difficulty_info.text = DIFFICULTY_INFO.get(selected, "")
 
 
 func _on_join_pressed() -> void:

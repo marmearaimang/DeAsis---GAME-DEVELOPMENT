@@ -88,8 +88,10 @@ func _add_profile_reset_row() -> void:
 
 	var refresh := func() -> void:
 		var s: Dictionary = PlayerProfile.stats
-		info.text = "Solo vs bots: %d played, %d Sili wins, %d escapes" % [
-			s["solo_matches"], s["sili_wins"], s["tubig_survived"]]
+		# Week 14: "1 Sili wins" read wrong; pick the singular for exactly 1.
+		info.text = "Solo vs bots: %d played, %d Sili %s, %d %s" % [
+			s["solo_matches"], s["sili_wins"], "win" if s["sili_wins"] == 1 else "wins",
+			s["tubig_survived"], "escape" if s["tubig_survived"] == 1 else "escapes"]
 	refresh.call()
 	PlayerProfile.changed.connect(refresh)
 	tree_exiting.connect(func() -> void: PlayerProfile.changed.disconnect(refresh))

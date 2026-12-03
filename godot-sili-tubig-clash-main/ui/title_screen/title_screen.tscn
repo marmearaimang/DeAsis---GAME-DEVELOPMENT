@@ -332,48 +332,52 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "Play solo against 4 bots. The Sili is picked at random."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="DifficultyLabel" type="Label" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox" unique_id=1900500038]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "Bot Difficulty"
 horizontal_alignment = 1
 
 [node name="DifficultyRow" type="HBoxContainer" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox" unique_id=1900500039]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
 [node name="EasyButton" type="Button" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox/DifficultyRow" unique_id=1900500040]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("ButtonGroup_difficulty")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 20
 text = "Easy"
 
 [node name="MediumButton" type="Button" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox/DifficultyRow" unique_id=1900500041]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
 size_flags_horizontal = 3
 toggle_mode = true
 button_pressed = true
 button_group = SubResource("ButtonGroup_difficulty")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 20
 text = "Medium"
 
 [node name="HardButton" type="Button" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox/DifficultyRow" unique_id=1900500042]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("ButtonGroup_difficulty")
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 20
 text = "Hard"
 
 [node name="BotsButton" type="Button" parent="PlayPanel/Panel/Margin/VBox/Columns/OfflinePanel/Margin/VBox" unique_id=1900500011]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
 theme_override_font_sizes/font_size = 22
 text = "Play vs Bots"
 
