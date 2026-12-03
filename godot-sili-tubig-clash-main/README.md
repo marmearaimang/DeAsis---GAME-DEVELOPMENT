@@ -43,11 +43,8 @@ open it, allow "Install unknown apps", then open Sili-Tubig Clash.
 **Play solo:** Play -> type a name -> choose Easy / Medium / Hard -> Play vs Bots.
 Controls are listed under [Controls](#controls).
 
-**Known limitations (Solo Mode):** tested on the Android Studio emulator and
-Windows, not on a physical phone; three voice callouts ("Taya!", "Ang
-anghang!!", "Save!") have no audio files yet and stay silent; some menu
-buttons are still below the 48 dp touch-target guideline; bots follow fixed
-rules and do not learn.
+**Known limitations (Solo Mode):** tested on Windows only - the APK exports
+and is versioned, but it has not been run on an Android emulator or phone yet; three voice callouts ("Taya!", "Ang
 
 ## Who it's for
 
