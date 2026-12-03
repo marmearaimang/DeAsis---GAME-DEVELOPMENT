@@ -61,7 +61,7 @@ func validate_name(raw: String) -> Dictionary:
 	if _name_regex.search(cleaned) == null:
 		return {"ok": false, "name": cleaned,
 			"error": "Use only letters, numbers, spaces, _ - or ."}
-	if cleaned.to_lower().ends_with(BOT_SUFFIX):
+	if _looks_like_bot(cleaned):
 		return {"ok": false, "name": cleaned, "error": "That name is reserved for bots."}
 	return {"ok": true, "name": cleaned, "error": ""}
 
@@ -75,9 +75,21 @@ func sanitize_name(raw: String, fallback: String = "Player") -> String:
 		if _name_regex.search(ch) != null:
 			kept += ch
 	kept = kept.strip_edges().left(NAME_MAX).strip_edges()
-	while kept.to_lower().ends_with(BOT_SUFFIX):
-		kept = kept.left(kept.length() - BOT_SUFFIX.length()).strip_edges()
+	# Week 15 (D-03): "Juan (Bot)" used to come out as "Juan Bot", which still
+	# looked like the real bot. Drop any trailing "(bot)" or "bot" word.
+	while _looks_like_bot(kept) and kept.length() > 0:
+		if kept.to_lower().ends_with(BOT_SUFFIX):
+			kept = kept.left(kept.length() - BOT_SUFFIX.length()).strip_edges()
+		else:
+			kept = kept.left(kept.length() - 3).strip_edges()
 	return kept if kept.length() >= NAME_MIN else fallback
+
+
+## True for "Juan (Bot)", "Juan Bot", "juan bot" and a lone "Bot": anything
+## a player could mistake for one of the computer players.
+func _looks_like_bot(candidate: String) -> bool:
+	var lower := candidate.to_lower().strip_edges()
+	return lower.ends_with(BOT_SUFFIX) or lower == "bot" or lower.ends_with(" bot")
 
 
 func _strip_control_chars(s: String) -> String:

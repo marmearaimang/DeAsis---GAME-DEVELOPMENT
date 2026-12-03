@@ -447,7 +447,7 @@ func _refresh_standings() -> void:
 	_standings_title.text = "FINAL STANDINGS" if done else "STANDINGS - after round %d of %d" % [
 		SeriesManager.round_index, SeriesManager.rounds_total()]
 
-	print("[SCORE-DEBUG] _refresh_standings on peer %d: %s" % [
+	print_verbose("[SCORE-DEBUG] _refresh_standings on peer %d: %s" % [
 		multiplayer.get_unique_id() if multiplayer.has_multiplayer_peer() else 1,
 		SeriesManager.standings()])
 

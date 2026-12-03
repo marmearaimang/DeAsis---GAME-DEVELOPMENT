@@ -36,7 +36,11 @@ func _initialize() -> void:
 	# --- Host-side sanitising (what a modified client would send)
 	_c("sanitize strips markup", p.sanitize_name("[b]Ana[/b]"), "bAnab")
 	_c("sanitize cuts to 16", p.sanitize_name("A".repeat(40)).length(), 16)
-	_c("sanitize removes bot suffix", p.sanitize_name("Pedro (Bot)"), "Pedro Bot")
+	_c("sanitize removes bot suffix", p.sanitize_name("Pedro (Bot)"), "Pedro")
+	_c("look-alike 'Juan Bot' rejected (D-03)", p.validate_name("Juan Bot")["ok"], false)
+	_c("lone 'Bot' rejected (D-03)", p.validate_name("bot")["ok"], false)
+	_c("'Robotnik' still allowed", p.validate_name("Robotnik")["ok"], true)
+	_c("sanitize 'Bot' alone falls back", p.sanitize_name("Bot", "Player3"), "Player3")
 	_c("sanitize falls back when nothing usable", p.sanitize_name("<<>>", "Player7"), "Player7")
 
 	# --- Recording
