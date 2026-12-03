@@ -21,6 +21,34 @@ Built by **F.I.R.E.S DEV** (University of La Salette, Inc. — College of
 Information Technology) for **CODE & CONQUER Cagayan Valley: E-Sports Game
 Dev Challenge** (RSTW 2026, DOST Region 2).
 
+## Individual continuation - Solo Mode vs Bots (MAD2 Weeks 13-18)
+
+| | |
+|---|---|
+| Student | Romar D. De Asis (23-11870) |
+| Game title | Sili-Tubig Clash - Solo Mode vs Bots |
+| Theme | Philippine Games and Sports |
+| Platform | Android (APK), Windows |
+| Engine | Godot 4.7.2 (GL Compatibility), GDScript |
+| Repository | https://github.com/marmearaimang/DeAsis---GAME-DEVELOPMENT |
+| Release | final tag `v1.0.0` (release candidate was `v1.0.0-rc1`) |
+
+My additions on top of the team game: Solo Mode with 4 computer-controlled
+bots and Easy / Medium / Hard difficulty; a local player profile (solo record,
+name validation, reset in Settings); host-side name/ID checks; accessibility
+fixes on the Offline panel; faster bot navigation-grid build.
+
+**Install (Android):** copy `DeAsis_Romar_PA2.apk` to the phone or emulator,
+open it, allow "Install unknown apps", then open Sili-Tubig Clash.
+**Play solo:** Play -> type a name -> choose Easy / Medium / Hard -> Play vs Bots.
+Controls are listed under [Controls](#controls).
+
+**Known limitations (Solo Mode):** tested on Windows only - the APK exports
+and is versioned, but it has not been run on an Android emulator or phone yet;
+three voice callouts ("Taya!", "Ang anghang!!", "Save!") have no audio files
+yet and stay silent; some menu buttons are still below the 48 dp touch-target
+guideline; bots follow fixed rules and do not learn.
+
 ## Who it's for
 
 - **Players** — groups of up to 5 on the same Wi-Fi/LAN who want a quick,

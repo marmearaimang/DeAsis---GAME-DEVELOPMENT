@@ -464,7 +464,10 @@ func _load_sfx() -> void:
 		if ResourceLoader.exists(path):
 			_sfx[sfx_name] = load(path)
 		else:
-			push_warning("AudioManager: missing sfx '%s' - run tools/generate_audio.py" % sfx_name)
+			# Week 15 (D-01): the old text said to run generate_audio.py, but that
+			# script cannot make these files (the callouts are recorded voice
+			# lines). Say what is really missing; the game plays on without it.
+			push_warning("AudioManager: sfx '%s' not found at %s - that sound will be silent" % [sfx_name, path])
 
 
 ## Non-positional. Use for things that happened TO the person at this screen -

@@ -31,6 +31,14 @@ var _grid: AStarGrid2D = null
 var _origin: Vector2 = Vector2.ZERO
 var _walkable_cells: Array[Vector2i] = []
 
+## Week 16 (SA6) optimisation. Measured baseline on the Boracay map: 57,352
+## cells, 57,352 physics queries, about 120 ms - and it was paid again at the
+## start of EVERY solo match, although the map's walls never move between
+## matches. The finished grid is now kept here (static = shared by every
+## BotNav, survives scene changes) and reused when the same map comes back.
+## Key = map scene + its bounds, so a different or edited map is rebuilt.
+static var _cache: Dictionary = {}
+
 
 func _ready() -> void:
 	add_to_group(GROUP)
@@ -102,6 +110,18 @@ func _build() -> void:
 	_origin = bounds.position
 	var size := Vector2i(ceili(bounds.size.x / CELL), ceili(bounds.size.y / CELL))
 
+	var t0 := Time.get_ticks_usec()
+	var key := "%s|%s" % [map_root.scene_file_path, bounds]
+	if _cache.has(key):
+		# Bots only read the grid (paths, walkable checks), never change it,
+		# so every match can safely share the same one.
+		_grid = _cache[key]["grid"]
+		_walkable_cells = _cache[key]["walkable"]
+		if OS.is_debug_build():
+			print("[PERF] BotNav build: %d cells, %d walkable, 0 physics queries (reused), %.1f ms" % [
+				size.x * size.y, _walkable_cells.size(), (Time.get_ticks_usec() - t0) / 1000.0])
+		return
+
 	_grid = AStarGrid2D.new()
 	_grid.region = Rect2i(Vector2i.ZERO, size)
 	_grid.cell_size = Vector2(CELL, CELL)
@@ -119,15 +139,23 @@ func _build() -> void:
 	query.collide_with_bodies = true
 	var space := map_root.get_world_2d().direct_space_state
 
-	_walkable_cells.clear()
+	_walkable_cells = []
+	# Week 16 (SA6): measure how long building the walk grid takes at match
+	# start. Debug builds only, so the release APK prints nothing.
+	var queries := 0
 	for y in size.y:
 		for x in size.x:
 			var cell := Vector2i(x, y)
 			query.transform = Transform2D(0.0, _to_world(cell) + PROBE_OFFSET)
+			queries += 1
 			if space.intersect_shape(query, 1).is_empty():
 				_walkable_cells.append(cell)
 			else:
 				_grid.set_point_solid(cell, true)
+	_cache[key] = {"grid": _grid, "walkable": _walkable_cells}
+	if OS.is_debug_build():
+		print("[PERF] BotNav build: %d cells, %d walkable, %d physics queries, %.1f ms" % [
+			size.x * size.y, _walkable_cells.size(), queries, (Time.get_ticks_usec() - t0) / 1000.0])
 
 
 ## Union of every painted TileMapLayer under the map, in world space.
